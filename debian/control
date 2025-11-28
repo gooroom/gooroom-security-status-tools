@@ -3,7 +3,7 @@ Section: misc
 Priority: optional
 Maintainer: Gooroom Maintainers <gooroom@gooroom.kr>
 Build-Depends: automake (>= 1.13),
-               debhelper (>= 10),
+               debhelper-compat (= 13),
                gnome-pkg-tools (>= 0.17),
                gnome-common (>=3.18.0),
                intltool (>= 0.35.0),
@@ -12,7 +12,7 @@ Build-Depends: automake (>= 1.13),
                libpolkit-gobject-1-dev,
                libjson-c-dev,
                gooroom-security-utils
-Standards-Version: 3.9.8
+Standards-Version: 4.7.0
 
 Package: gooroom-security-status-tools
 Architecture: any
