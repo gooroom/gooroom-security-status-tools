@@ -1,0 +1,4 @@
+gooroom-security-status-tools source: no-nmu-in-changelog
+gooroom-security-status-tools source: source-nmu-has-incorrect-version-number
+gooroom-security-status-tools source: latest-debian-changelog-entry-without-new-date
+gooroom-security-status-tools source: unknown-field Original-Maintainer
