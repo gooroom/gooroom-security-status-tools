@@ -1,1 +1,2 @@
 debian/gooroom-security-status-tools.pkla /var/lib/polkit-1/localauthority/10-vendor.d/
+debian/49-gooroom-security-status-tools.rules /usr/share/polkit-1/rules.d/

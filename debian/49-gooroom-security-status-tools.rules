@@ -1,0 +1,26 @@
+// gooroom-security-status-tools — polkit JS rules
+//
+// Trixie(polkit 126)에서 .pkla(LocalAuthority) 백엔드가 제거돼 기존
+// debian/gooroom-security-status-tools.pkla 의 규칙이 무시된다. 아래는 그
+// .pkla 와 1:1 동등한 JS 규칙이다(권한 범위 확대 없음).
+//
+//   .pkla                          -> JS
+//   Identity=unix-group:sudo;gpms  -> subject.isInGroup("sudo"|"gpms")
+//   ResultActive=yes               -> (subject.active && subject.local) ? YES : NO
+//   ResultInactive=no / Any=no     -> NO
+//
+// 주의: .pkla 1절의 kr.gooroom.security.status.tools.security-status-vulnerable-helper
+// 는 kr.gooroom.security.status.tools.policy.in.in 에 선언이 없다(잔재 항목,
+// 2026-08-20 소스·단말 실측). 1:1 이식 원칙상 그대로 옮기며, 선언이 없으므로
+// 이 항은 실제로 발화하지 않는다.
+polkit.addRule(function(action, subject) {
+    if ((action.id == "kr.gooroom.security.status.tools.security-status-vulnerable-helper" ||
+         action.id == "kr.gooroom.security.status.tools.iptables-wrapper" ||
+         action.id == "kr.gooroom.security.status.tools.ip6tables-wrapper") &&
+        (subject.isInGroup("sudo") || subject.isInGroup("gpms"))) {
+        if (subject.active && subject.local) {
+            return polkit.Result.YES;
+        }
+        return polkit.Result.NO;
+    }
+});
