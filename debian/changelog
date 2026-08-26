@@ -1,3 +1,9 @@
+gooroom-security-status-tools (5.0.0+grm5u2) gooroom-5.0; urgency=medium
+
+  * polkit 규칙을 JS 로 옮긴다
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Wed, 26 Aug 2026 18:19:51 +0900
+
 gooroom-security-status-tools (5.0.0+grm5u1) gooroom-5.0; urgency=medium
 
   * local package: Release for gooroom-5.0
